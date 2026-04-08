@@ -1,0 +1,117 @@
+{
+  "entities": {
+    "Candidate": {
+      "title": "Candidate",
+      "description": "A candidate in the election",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "party": { "type": "string" },
+        "position": { "type": "string" },
+        "image": { "type": "string" },
+        "color": { "type": "string" }
+      },
+      "required": ["id", "name", "party", "position", "color"]
+    },
+    "Vote": {
+      "title": "Vote",
+      "description": "A vote recorded in the blockchain",
+      "type": "object",
+      "properties": {
+        "voterId": { "type": "string" },
+        "candidateId": { "type": "string" },
+        "timestamp": { "type": "number" },
+        "nonce": { "type": "number" },
+        "previousHash": { "type": "string" },
+        "hash": { "type": "string" },
+        "nodeId": { "type": "string" }
+      },
+      "required": ["voterId", "candidateId", "timestamp", "nonce", "previousHash", "hash", "nodeId"]
+    },
+    "ElectionConfig": {
+      "title": "ElectionConfig",
+      "description": "Global election configuration",
+      "type": "object",
+      "properties": {
+        "startTime": { "type": "string", "format": "date-time" },
+        "endTime": { "type": "string", "format": "date-time" },
+        "isConfigured": { "type": "boolean" },
+        "difficulty": { "type": "number" },
+        "isCentralNodeOnline": { "type": "boolean" },
+        "isVotingPaused": { "type": "boolean" }
+      },
+      "required": ["startTime", "endTime", "isConfigured", "difficulty", "isCentralNodeOnline", "isVotingPaused"]
+    },
+    "Node": {
+      "title": "Node",
+      "description": "A node in the decentralized network",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "status": { "type": "string", "enum": ["online", "offline", "disconnected"] },
+        "lastActive": { "type": "number" },
+        "chainHash": { "type": "string" },
+        "isCentral": { "type": "boolean" },
+        "disconnectionReason": { "type": "string" }
+      },
+      "required": ["id", "name", "status", "lastActive"]
+    },
+    "User": {
+      "title": "User",
+      "description": "A user in the system",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "role": { "type": "string", "enum": ["admin", "voter", "node"] },
+        "displayName": { "type": "string" },
+        "cedula": { "type": "string" },
+        "biometricRegistered": { "type": "boolean" }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "A security or system audit log entry",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "timestamp": { "type": "number" },
+        "type": { "type": "string", "enum": ["security", "action", "system"] },
+        "event": { "type": "string" },
+        "user": { "type": "string" },
+        "details": { "type": "string" },
+        "severity": { "type": "string", "enum": ["low", "medium", "high"] }
+      },
+      "required": ["id", "timestamp", "type", "event", "user", "severity"]
+    }
+  },
+  "firestore": {
+    "/candidates/{candidateId}": {
+      "schema": "Candidate",
+      "description": "Collection of election candidates"
+    },
+    "/votes/{voteId}": {
+      "schema": "Vote",
+      "description": "Collection of blockchain votes"
+    },
+    "/config/election": {
+      "schema": "ElectionConfig",
+      "description": "Global election configuration document"
+    },
+    "/nodes/{nodeId}": {
+      "schema": "Node",
+      "description": "Collection of network nodes"
+    },
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Collection of system users"
+    },
+    "/audit_logs/{logId}": {
+      "schema": "AuditLog",
+      "description": "Collection of security and system audit logs"
+    }
+  }
+}
